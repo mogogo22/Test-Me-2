@@ -535,6 +535,18 @@ var k=document.createElement('link');k.rel='manifest';k.href=URL.createObjectURL
   header .av.fr-10,header .av.fr-12{animation:frhue 7s linear infinite}
   header .av.fr-11{animation:frpulse 1.6s ease-in-out infinite}
   header .av.fr-13{animation:frpulse 2s ease-in-out infinite,frhue 12s linear infinite}
+      .av.fr-14,.av2.fr-14{border:3px solid transparent;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#e0f2fe,#a5f3fc,#fff,#a5f3fc,#e0f2fe) border-box;box-shadow:0 0 18px #a5f3fc,0 0 34px rgba(165,243,252,.45)}
+      .av.fr-15,.av2.fr-15{border:3px solid transparent;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#7f1d1d,#ef4444,#fb923c,#fde047,#ef4444,#7f1d1d) border-box;box-shadow:0 0 18px #ef4444,0 0 34px rgba(251,146,60,.45)}
+      .av.fr-16,.av2.fr-16{border:3px solid transparent;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#22d3ee,#a855f7,#ec4899,#22d3ee) border-box;box-shadow:0 0 20px #a855f7}
+      .av.fr-17,.av2.fr-17{border:3px solid transparent;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#fff7c2,#fde047,#f59e0b,#fff,#f59e0b,#fff7c2) border-box;box-shadow:0 0 24px #fde047,0 0 46px rgba(245,158,11,.55)}
+      .av.fr-18,.av2.fr-18{border:3px solid transparent;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#000,#4c1d95,#000,#7c3aed,#000) border-box;box-shadow:0 0 22px #7c3aed,0 0 44px rgba(124,58,237,.5)}
+      .av.fr-19,.av2.fr-19{border:3px solid transparent;color:var(--ink);background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(#f43f5e,#f59e0b,#fde047,#22d3ee,#8b5cf6,#f43f5e) border-box;box-shadow:0 0 26px #ffc83d,0 0 52px rgba(255,200,61,.5)}
+      header .av.fr-15,header .av.fr-17{animation:frpulse 1.8s ease-in-out infinite}
+      header .av.fr-16,header .av.fr-18{animation:frhue 8s linear infinite}
+      header .av.fr-19{animation:frpulse 2s ease-in-out infinite,frhue 10s linear infinite}
+      .fxp{position:fixed;left:50%;bottom:24%;z-index:9400;pointer-events:none;font-weight:800;font-size:30px;color:var(--ok);text-align:center;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.4);animation:fxpUp 1.2s ease-out forwards}
+      .fxp small{display:block;font-size:15px;color:#ffb84d}
+      @keyframes fxpUp{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}18%{opacity:1;transform:translate(-50%,-8px) scale(1.18)}100%{opacity:0;transform:translate(-50%,-96px) scale(1)}}
   header .nm.g8 b,header .nm.g9 b{animation:lvshine 3s linear infinite}
   header .nm.g8::before,header .nm.g9::before,header .nm.g9::after{animation:lvtw 1.8s ease-in-out infinite}
   header .nm.g9{animation:lvaura 2s ease-in-out infinite,lvhue 8s linear infinite}
@@ -588,7 +600,7 @@ const DB={
       const n={users:v.users||{},sessions:v.sessions||[],questions:v.questions||[],challenges:v.challenges||[],snips:v.snips||[]};
       Object.values(n.users).forEach(u=>{u.answers=u.answers||{};u.done=u.done||{}});obxApply(n);
     if(sig(n)===sig(D))return;
-    D=n;cacheSave();if(S.user&&!D.users[S.user]){S.user=null;try{localStorage.removeItem(SESSION_KEY)}catch(e){}render();toast('حسابك اتغيّر أو اتمسح. سجّل دخول تاني.')}else if(S.user)softRender()})},
+    D=n;cacheSave();setTimeout(donNotify,0);if(S.user&&!D.users[S.user]){S.user=null;try{localStorage.removeItem(SESSION_KEY)}catch(e){}render();toast('حسابك اتغيّر أو اتمسح. سجّل دخول تاني.')}else if(S.user)softRender()})},
     seed(){return{users:{},sessions:[],questions:[],challenges:[],snips:[]}}
 };
 /* الصق هنا الكونفج من Firebase (Project settings ← Your apps) */
@@ -603,7 +615,7 @@ let PEND=false,QUIET=false;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const hashStr=x=>{let h=0;for(const c of String(x))h=(h*31+c.charCodeAt(0))>>>0;return h};
 const pickBy=(a,k)=>a[hashStr(k)%a.length];
-const TIERS=[['أول سطر','🌱','#9aa7bb','#cbd5e1'],['بيقفل الأقواس','🔧','#4da3ff','#7dd3fc'],['عدّى الـ Compiler','✅','#2fc08a','#86efac'],['بيقرا الـ Error','🔍','#b58cff','#f0abfc'],['ماسك الـ Loops','🔁','#ff8fb1','#fda4af'],['كوده بيشتغل','⚙️','#f59a23','#fde047'],['صايد الأخطاء','🎯','#38bdf8','#34d399'],['كود نضيف','🧹','#22d3ee','#818cf8'],['بيفكّر قبل ما يكتب','💡','#67e8f9','#a78bfa'],['مبرمج بجد','🛠️','#fbbf24','#f97316'],['فاهم الـ OOP','🧩','#a3e635','#22d3ee'],['اللي بيسألوه','🙋','#ffc83d','#ff8a3d'],['عينه على الـ Edge Cases','🔬','#fb7185','#f59e0b'],['صاحب الـ Debugger','🐞','#ff6b4a','#fbbf24'],['بيحلّها من أول مرة','⚡','#ffd479','#ff6b4a'],['بيشرح لزمايله','🗣️','#c084fc','#60a5fa'],['مرجع الفصل','📚','#2dd4bf','#a78bfa'],['عقلية مهندس','📐','#fde68a','#f472b6'],['أسطى الكود','🔨','#f0abfc','#67e8f9'],['معلّم الكود','🎖️','#ffe066','#ff4d8d'],['ابن كود','🧰','#5eead4','#38bdf8'],['خبرة سنين','🕰️','#86efac','#22d3ee'],['بيشمّ البج من بعيد','🔭','#fda4af','#c084fc'],['بيبني من الصفر','🏗️','#fcd34d','#fb7185'],['كوده مضمون','🛡️','#c4b5fd','#f0abfc'],['دماغ الفريق','🧠','#fdba74','#f43f5e'],['مبيتلخبطش','🧊','#7dd3fc','#a5f3fc'],['كبير الدفعة','👑','#ffc83d','#ff8a3d'],['مدرسة لوحده','🏫','#f87171','#fbbf24'],['على القمة','🏔️','#a78bfa','#22d3ee']];
+const TIERS=[['أول سطر','🌱','#9aa7bb','#cbd5e1'],['بيقفل الأقواس','🔧','#4da3ff','#7dd3fc'],['عدّى الـ Compiler','✅','#2fc08a','#86efac'],['بيقرا الـ Error','🔍','#b58cff','#f0abfc'],['ماسك الـ Loops','🔁','#ff8fb1','#fda4af'],['كوده بيشتغل','⚙️','#f59a23','#fde047'],['صايد الأخطاء','🎯','#38bdf8','#34d399'],['كود نضيف','🧹','#22d3ee','#818cf8'],['بيفكّر قبل ما يكتب','💡','#67e8f9','#a78bfa'],['مبرمج بجد','🛠️','#fbbf24','#f97316'],['فاهم الـ OOP','🧩','#a3e635','#22d3ee'],['اللي بيسألوه','🙋','#ffc83d','#ff8a3d'],['عينه على الـ Edge Cases','🔬','#fb7185','#f59e0b'],['صاحب الـ Debugger','🐞','#ff6b4a','#fbbf24'],['بيحلّها من أول مرة','⚡','#ffd479','#ff6b4a'],['بيشرح لزمايله','🗣️','#c084fc','#60a5fa'],['مرجع الفصل','📚','#2dd4bf','#a78bfa'],['عقلية مهندس','📐','#fde68a','#f472b6'],['أسطى الكود','🔨','#f0abfc','#67e8f9'],['معلّم الكود','🎖️','#ffe066','#ff4d8d'],['ابن كود','🧰','#5eead4','#38bdf8'],['خبرة سنين','🕰️','#86efac','#22d3ee'],['بيشمّ البج من بعيد','🔭','#fda4af','#c084fc'],['بيبني من الصفر','🏗️','#fcd34d','#fb7185'],['كوده مضمون','🛡️','#c4b5fd','#f0abfc'],['دماغ الفريق','🧠','#fdba74','#f43f5e'],['مبيتلخبطش','🧊','#7dd3fc','#a5f3fc'],['كبير الدفعة','👑','#ffc83d','#ff8a3d'],['مدرسة لوحده','🏫','#f87171','#fbbf24'],['على القمة','🏔️','#a78bfa','#22d3ee'],['بيراجع كود غيره','🧐','#34d399','#22d3ee'],['بيدوّر على الأحسن','⚖️','#60a5fa','#a78bfa'],['صاحب الـ Algorithm','🧮','#f472b6','#fb923c'],['بيفكّر بالـ Complexity','⏱️','#a3e635','#2dd4bf'],['كاتب الـ Tests','🧪','#fda4af','#fcd34d'],['صيّاد البجات النادرة','🦅','#38bdf8','#818cf8'],['مهندس الـ Architecture','🏛️','#fbbf24','#f87171'],['عقل الـ Refactoring','♻️','#4ade80','#22d3ee'],['بيحلم بالكود','🌙','#a78bfa','#f0abfc'],['أسطورة الدفعة','🏆','#ffd479','#ff8a3d'],['بيعلّم المدرس','🎓','#67e8f9','#c084fc'],['كوده شعر','✒️','#f9a8d4','#fde68a'],['صاحب الـ Open Source','🌍','#5eead4','#60a5fa'],['بيصلّح البج وهو نايم','😴','#c4b5fd','#7dd3fc'],['حكيم الـ Stack Overflow','📜','#fcd34d','#f472b6'],['ملك الـ Algorithms','🤴','#fb7185','#fbbf24'],['بيشوف الكود قبل ما يتكتب','👁️','#22d3ee','#e879f9'],['مبرمج خارق','💥','#ff6b4a','#ffd479'],['أسطورة حيّة','🐉','#f0abfc','#fb7185'],['إمبراطور الكود','🪐','#fde68a','#f0abfc']];
 const tier=lv=>{const i=Math.min(Math.max(lv,1),TIERS.length),t=TIERS[i-1];return{i,t:t[0],e:t[1],c:t[2],c2:t[3],g:i<3?1:i<5?2:i<7?3:i<10?4:i<14?5:i<18?6:i<24?7:i<28?8:9,o:'✦'.repeat(Math.min(Math.floor(i/3),6))}};
 const nameTag=(n,p)=>{const T=tier(level(p)),f=PF(D.users[n]),S2=f.ti&&f.ti<=T.i?tier(f.ti):T,av=AVS[f.av];return `${av?`<span class="av2 fr-${+f.fr||0}">${av[0]}</span>`:''}<span class="nm t${T.i} g${T.g}" style="--c:${T.c};--c2:${T.c2}"><i>${S2.e}</i> <b>${esc(n)}</b></span> <span class="ttl g${T.g}" style="--c:${T.c};--c2:${T.c2}" data-o="${T.o}">${S2.t}</span>`};
 const TIPS={
@@ -652,6 +664,159 @@ function pts(u,section){let t=0;const inSec=id=>!section||(sessOf(id)||{}).secti
   for(const [id,v] of Object.entries(u.bonus||{})){if(sessOf(id)&&inSec(id))t+=(+v||0)}
   for(const v of Object.values(u.game||{}))t+=(+v||0);return Math.max(0,t)}
 const sections=()=>[...new Set(D.sessions.map(s=>s.section))];
+/* ===== التبرع بالنقط ===== */
+const DON={to:null,busy:false};
+const donNorm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#donL{max-height:210px;overflow:auto;margin:6px 0 8px;border:1px solid var(--line);border-radius:12px;padding:4px}.donr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent}.donr:hover{background:var(--bg)}.donr.on{border-color:var(--java);background:color-mix(in srgb,var(--java) 14%,transparent);font-weight:800}#donSel{font-size:14px;min-height:22px}'}));
+function donNotify(){
+  const u=me();if(!u||u.teacher||!u.game)return;
+  const k='testme_don_'+S.user;let seen=null;DON.shown=DON.shown||{};
+  try{seen=JSON.parse(localStorage.getItem(k))}catch(e){}
+  const first=!Array.isArray(seen);if(first)seen=[];
+  const got=Object.keys(u.game).filter(x=>x.indexOf('gr_')===0&&+u.game[x]>0).map(x=>{const p=x.split('_');return{k:x,ts:+p[1]||0,from:p.slice(3).join('_'),n:+u.game[x]}});
+  const fresh=got.filter(g=>!seen.includes(g.k)&&!DON.shown[g.k]&&(!first||g.ts>Date.now()-864e5));
+  fresh.forEach(g=>{DON.shown[g.k]=1});
+  try{localStorage.setItem(k,JSON.stringify(seen.concat(got.map(g=>g.k)).filter((x,i,a)=>a.indexOf(x)===i&&x in u.game)))}catch(e){}
+  if(!fresh.length)return;fresh.sort((a,b)=>a.ts-b.ts);confetti();
+  fresh.slice(0,3).forEach((g,i)=>setTimeout(()=>toast('🎁 '+((D.users[g.from]&&D.users[g.from].name)||g.from)+' اتبرعلك بـ '+g.n+' نقطة!'),i*700));
+  if(fresh.length>3)setTimeout(()=>toast('🎁 وكمان '+(fresh.length-3)+' تبرعات تانية بمجموع '+fresh.slice(3).reduce((s,g)=>s+g.n,0)+' نقطة'),2100)}
+/* ===== قايمة أكتر المتبرعين ===== */
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'#donTopP{position:absolute;top:0;bottom:0;right:0;width:min(360px,92vw);margin:0;border-radius:18px 0 0 18px;overflow:auto;animation:donSl .25s both}@keyframes donSl{from{transform:translateX(100%)}to{transform:none}}.dtr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}.dtr.me{border-color:var(--java);background:color-mix(in srgb,var(--java) 14%,transparent)}'}));
+function donStats(){
+  const r=[];
+  for(const k of Object.keys(D.users)){
+    const u=D.users[k];if(!u||u.teacher||!u.game)continue;
+    let s=0,c=0;
+    for(const g in u.game){if(g.indexOf('gs_')===0&&+u.game[g]<0){s+=-u.game[g];c++}}
+    if(s>0)r.push({k,n:u.name||k,s,c})}
+  r.sort((a,b)=>b.s-a.s||b.c-a.c||String(a.n).localeCompare(String(b.n),'ar'));return r}
+function donTopHtml(){
+  const arr=donStats(),tot=arr.reduce((s,x)=>s+x.s,0);
+  return '<div class="row"><h3 style="margin:0">🏆 أكتر المتبرعين</h3><div class="sp"></div><button class="ghost sm" id="donTopX" aria-label="إغلاق">✕</button></div>'
+  +'<div class="mute" style="margin:8px 0 12px">إجمالي التبرعات في الفصل: <b>'+tot+'</b> نقطة</div>'
+  +(arr.length?arr.map((x,i)=>`<div class="dtr${x.k===S.user?' me':''}"><span style="font-size:20px;min-width:30px;text-align:center">${['🥇','🥈','🥉'][i]||i+1}</span><span dir="auto" style="flex:1;font-weight:700">${esc(x.n)}</span><span style="text-align:end"><b>${x.s}</b> نقطة<br><span class="mute" style="font-size:12px">${x.c} ${x.c===1?'تبرع':'تبرعات'}</span></span></div>`).join(''):'<div class="mute" style="text-align:center;padding:20px">لسه محدش اتبرع. كن أول متبرع! 🎁</div>')}
+function donTopClose(){clearInterval(DON.ti);DON.th=null;const o=document.getElementById('donTopOv');if(o)o.remove()}
+function donTop(){
+  if(!me()||document.getElementById('donTopOv'))return;
+  const ov=document.createElement('div');ov.id='donTopOv';ov.tabIndex=-1;
+  ov.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(10,18,30,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);outline:0';
+  ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  const h=donTopHtml();DON.th=h;
+  ov.innerHTML='<aside id="donTopP" class="card">'+h+'</aside>';
+  document.body.appendChild(ov);
+  ov.onmousedown=e=>{if(e.target===ov)donTopClose()};
+  ov.onclick=e=>{if(e.target.closest('#donTopX'))donTopClose()};
+  ov.onkeydown=e=>{if(e.key==='Escape')donTopClose()};
+  DON.ti=setInterval(()=>{const p=document.getElementById('donTopP');if(!p||!me()){donTopClose();return}const x=donTopHtml();if(x!==DON.th){DON.th=x;p.innerHTML=x}},3000);
+  ov.focus()}
+/* ===== نقط جماعية (أدمن / مدرس) ===== */
+function bulkClose(){const o=document.getElementById('bkOv');if(o)o.remove()}
+function bulkCheck(){
+  const N=document.getElementById('bkN'),B=document.getElementById('bkOk'),H=document.getElementById('bkH'),M=document.getElementById('bkM');if(!N||!B||!H||!M)return;
+  const n=Number(N.value),add=M.value==='1',cnt=Object.values(D.users).filter(x=>x&&!x.teacher).length,ok=Number.isInteger(n)&&n>=1;
+  B.disabled=!ok;B.style.background=ok&&!add?'var(--bad)':'';
+  H.textContent=!ok?'اكتب عدد النقط':add?'هتزوّد '+n+' نقطة لكل طالب (إجمالي '+(n*cnt)+' نقطة)':'هتخصم لحد '+n+' نقطة من كل طالب، ومحدش هينزل تحت صفر في القسم'}
+function bulkOpen(){
+  const u=me();if(!u||!(u.teacher||isAdm()))return;
+  if(!D.sessions.length){toast('ضيف شرح الأول',1);return}
+  if(OFFLINE||navigator.onLine===false){toast('العملية دي محتاجة اتصال بالنت 📴',1);return}
+  bulkClose();
+  const cs=u.teacher?S.tsid:S.sid,cur=sessOf(cs)?cs:D.sessions[D.sessions.length-1].id,cnt=Object.values(D.users).filter(x=>x&&!x.teacher).length;
+  const ov=document.createElement('div');ov.id='bkOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(10,18,30,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px';
+  ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML=`<div class="card pop" style="max-width:420px;width:100%;margin:0;max-height:92vh;overflow:auto"><h3>⚡ نقط للكل</h3>
+  <div class="mute" style="margin-bottom:10px">هتتطبق على <b>${cnt}</b> طالب</div>
+  <label for="bkM">العملية</label><select id="bkM"><option value="1">➕ إضافة نقط للكل</option><option value="-1">➖ خصم نقط من الكل</option></select>
+  <label for="bkN">عدد النقط (لكل طالب)</label><input id="bkN" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="مثلاً 5">
+  <label for="bkS">على أنهي شرح؟</label><select id="bkS">${D.sessions.map(s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${esc(s.section)} - ${esc(s.title)}</option>`).join('')}</select>
+  <div id="bkH" class="mute" style="min-height:22px;margin-bottom:6px"></div>
+  <div class="row"><button id="bkOk" disabled>تنفيذ</button><button id="bkNo" class="ghost">إلغاء</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.onmousedown=e=>{if(e.target===ov)bulkClose()};
+  ov.onkeydown=e=>{if(e.key==='Escape')bulkClose()};
+  ov.querySelector('#bkNo').onclick=bulkClose;
+  ov.querySelector('#bkM').onchange=bulkCheck;
+  ov.querySelector('#bkN').oninput=function(){this.value=this.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');bulkCheck()};
+  ov.querySelector('#bkOk').onclick=bulkGo;
+  bulkCheck();ov.querySelector('#bkN').focus()}
+async function bulkGo(){
+  const u=me();if(!u||!(u.teacher||isAdm())||BK.busy)return;
+  const add=document.getElementById('bkM').value==='1',amt=Number(document.getElementById('bkN').value),sid=document.getElementById('bkS').value,s=sessOf(sid);
+  if(!s){toast('اختار الشرح',1);return}
+  if(!Number.isInteger(amt)||amt<1){toast('اكتب عدد نقط صحيح',1);return}
+  if(OFFLINE||navigator.onLine===false){toast('العملية دي محتاجة اتصال بالنت 📴',1);return}
+  const o={};let n=0,sum=0;
+  for(const k of Object.keys(D.users)){const x=D.users[k];if(!x||x.teacher)continue;
+    const d=add?amt:-Math.min(amt,pts(x,s.section));if(!d)continue;
+    o['quiz/users/'+k+'/bonus/'+sid]=(+((x.bonus||{})[sid])||0)+d;n++;sum+=Math.abs(d)}
+  if(!n){toast('مفيش طالب عنده نقط يتخصم منها في القسم ده',1);return}
+  BK.busy=true;
+  if(!await ask((add?'هتضيف ':'هتخصم لحد ')+amt+' نقطة '+(add?'لـ ':'من ')+n+' طالب\nإجمالي: '+sum+' نقطة\nعلى شرح: '+s.title+' (قسم: '+s.section+')',{title:add?'تأكيد إضافة النقط':'تأكيد خصم النقط',btn:add?'أيوه، أضف':'أيوه، اخصم',bad:!add})){BK.busy=false;return}
+  try{
+    await firebase.database().ref().update(o);
+    bulkClose();if(add)confetti();
+    toast((add?'✅ اتضاف ':'✅ اتخصم ')+sum+' نقطة '+(add?'لـ ':'من ')+n+' طالب (على شرح: '+s.title+')')
+  }catch(e){toast('⚠️ العملية فشلت ومفيش نقط اتغيّرت: '+(e&&(e.code||e.message)),1)}
+  BK.busy=false}
+const BK={busy:false};
+function donClose(){const o=document.getElementById('donOv');if(o)o.remove()}
+function donList(){
+  const L=document.getElementById('donL'),Q=document.getElementById('donQ');if(!L||!Q)return;
+  const q=donNorm(Q.value);
+  const arr=Object.keys(D.users).filter(k=>{const x=D.users[k];return x&&!x.teacher&&k!==S.user&&(!q||donNorm(x.name||k).includes(q))}).sort((a,b)=>String(D.users[a].name||a).localeCompare(String(D.users[b].name||b),'ar'));
+  L.innerHTML=arr.length?arr.map(k=>`<div class="donr${k===DON.to?' on':''}" role="option" data-n="${esc(k)}"><span dir="auto">${esc(D.users[k].name||k)}</span><span class="mute">مستوى ${level(pts(D.users[k]))}</span></div>`).join(''):'<div class="mute" style="padding:12px;text-align:center">مفيش طالب بالاسم ده</div>'}
+function donCheck(){
+  const N=document.getElementById('donN'),B=document.getElementById('donOk'),H=document.getElementById('donSel');if(!N||!B||!H||!me())return;
+  const n=Number(N.value),bal=pts(me()),valid=Number.isInteger(n)&&n>=1&&n<=bal,sel=DON.to&&D.users[DON.to];
+  B.disabled=!(valid&&sel);
+  if(N.value!==''&&!valid){H.style.color='var(--bad)';H.textContent=n>bal?'رصيدك ('+bal+') مش كفاية':'اكتب عدد نقط صحيح (1 أو أكتر)'}
+  else{H.style.color='';H.textContent=sel?'المتبرَّع له: '+(D.users[DON.to].name||DON.to)+' — رصيده: '+pts(D.users[DON.to])+' نقطة':'اختار الطالب من القايمة'}}
+function donOpen(){
+  const u=me();if(!u||u.teacher)return;
+  if(OFFLINE){toast('التبرع محتاج اتصال بالنت 📴',1);return}
+  const bal=pts(u);if(bal<1){toast('معندكش نقط تتبرع بيها لسه',1);return}
+  donClose();DON.to=null;DON.busy=false;
+  const ov=document.createElement('div');ov.id='donOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(10,18,30,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px';
+  ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML=`<div class="card pop" style="max-width:440px;width:100%;margin:0;max-height:92vh;overflow:auto"><h3>🎁 تبرّع بنقطك</h3>
+  <div class="mute" style="margin-bottom:10px">رصيدك: <b>${bal}</b> نقطة</div>
+  <label for="donN">عدد النقط</label><input id="donN" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="مثلاً 10">
+  <label for="donQ">الطالب</label><input id="donQ" autocomplete="off" placeholder="🔍 دور على اسم الطالب...">
+  <div id="donL" role="listbox"></div><div id="donSel" class="mute"></div>
+  <div class="row" style="margin-top:12px"><button id="donOk" disabled>تبرّع</button><button id="donNo" class="ghost">إلغاء</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.onmousedown=e=>{if(e.target===ov)donClose()};
+  ov.onkeydown=e=>{if(e.key==='Escape')donClose()};
+  ov.querySelector('#donNo').onclick=donClose;
+  ov.querySelector('#donN').oninput=function(){this.value=this.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');donCheck()};
+  ov.querySelector('#donQ').oninput=donList;
+  ov.querySelector('#donL').onclick=e=>{const r=e.target.closest('.donr');if(!r)return;DON.to=r.dataset.n;donList();donCheck()};
+  ov.querySelector('#donOk').onclick=donGo;
+  donList();donCheck();ov.querySelector('#donN').focus()}
+async function donGo(){
+  if(DON.busy)return;
+  const u=me(),to=DON.to,N=document.getElementById('donN'),n=Number(N&&N.value);
+  if(!u||u.teacher||!to||!D.users[to]||D.users[to].teacher||to===S.user)return;
+  if(!Number.isInteger(n)||n<1){toast('اكتب عدد نقط صحيح',1);return}
+  if(n>pts(u)){toast('رصيدك مش كفاية',1);return}
+  if(exLock()){toast('مينفعش تتبرع وقت الامتحان',1);return}
+  if(OFFLINE||navigator.onLine===false){toast('التبرع محتاج اتصال بالنت 📴',1);return}
+  const nm=D.users[to].name||to;DON.busy=true;
+  if(!await ask('تتبرع بـ '+n+' نقطة لـ '+nm+'؟\nالتبرع نهائي ومش بيترجّع.',{title:'تأكيد التبرع',btn:'أيوه، تبرّع'})){DON.busy=false;return}
+  try{
+    const db=firebase.database();
+    if(!(await db.ref('quiz/users/'+to+'/name').get()).exists()){toast('الطالب ده اتمسح أو اتغيّر اسمه',1);DON.busy=false;donList();return}
+    const a=me();if(!a||n>pts(a)){toast('رصيدك اتغيّر ومبقاش كفاية',1);DON.busy=false;donCheck();return}
+    const t=Date.now()+'_'+Math.random().toString(36).slice(2,6),ks='gs_'+t+'_'+to,kr='gr_'+t+'_'+S.user,o={};
+    o['quiz/users/'+S.user+'/game/'+ks]=-n;o['quiz/users/'+to+'/game/'+kr]=n;
+    a.game=a.game||{};a.game[ks]=-n;const r=D.users[to];if(r){r.game=r.game||{};r.game[kr]=n}
+    DB.saving=true;setTimeout(()=>{DB.saving=false},100);cacheSave();donClose();qrender();
+    db.ref().update(o).then(()=>{confetti();toast('🎁 اتبرعت بـ '+n+' نقطة لـ '+nm)})
+    .catch(err=>{toast('كود الخطأ: '+(err&&(err.code||err.message)),1);const x=me();if(x&&x.game)delete x.game[ks];const y=D.users[to];if(y&&y.game)delete y.game[kr];cacheSave();qrender();toast('⚠️ التبرع فشل ومفيش نقط اتخصمت',1)})
+      .finally(()=>{DON.busy=false})
+  }catch(e){DON.busy=false;toast('⚠️ حصلت مشكلة في الاتصال، جرّب تاني',1)}}
 
 /* ============ حماية ضد الغش (للردع فقط، مش حماية مطلقة) ============ */
 const GUARD=true; // خليها false وانت بتطوّر عشان تقدر تفتح الـ DevTools
@@ -682,7 +847,7 @@ function render(){cmSave();setTimeout(bcSync,0);
   if(xl)exWire(xl);else if(S.tab==='lab'||S.tab==='t-c'||S.tab==='t-s'||S.tab==='pg'||S.tab==='t-pg'||S.tab==='a-k'||S.tab==='a-x')wireLab();
   if(!xl&&(S.tab==='pg'||S.tab==='t-pg'))pgWire();
   if(!xl&&(S.tab==='t-s'||S.tab==='a-k'))snWire();
-  if(!tch)checkLevel();
+  if(!tch){checkLevel();donNotify()}
 }
 function hdr(extra){return `<header class="top"><div class="logo"><i>&lt;/&gt;</i>Testme</div><div class="sp"></div>${extra||''}<button class="ghost sm thm" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي">${themeIcon()}</button><button class="ghost sm" onclick="logout()">خروج</button></header>`}
 
@@ -742,7 +907,7 @@ function studentView(){
   const tabs=[['quiz','الأسئلة'],['lab','تمرين كود'],['snip','كودات'],['pg','🧪 المحرر'],['board','الترتيب'],['rep','تقريري']].concat(Object.values(EX).some(e=>e.pub)?[['xres','📊 نتايج الامتحان']]:[]).concat(isMod()?[['m-q','🛡️ إدارة الأسئلة']]:[]).concat(isAdm()?[['a-s','👑 إدارة الطلاب'],['a-c','📂 حلول الطلاب'],['a-q','➕ أسئلة']]:[]).concat(isQA()&&!isAdm()?[['a-q','➕ أسئلة']]:[]).concat(hasP('s')?[['a-k','📋 إضافة كودات']]:[]).concat(hasP('c')?[['a-x','💻 إضافة تمارين كود']]:[]).concat(hasP('r')?[['a-r','✅ مراجعة']]:[]).concat(isSup()?[['a-p','🔐 الصلاحيات']]:[]).filter(t=>!isAdm()||!['quiz','lab','snip','pg','rep','a-q','a-k','a-x'].includes(t[0]));
   return hdr(`<span class="av g${T.g}" style="--c:${T.c};--c2:${T.c2}">${esc(u.name.slice(0,1).toUpperCase())}</span><div class="who"><span class="nm t${T.i} g${T.g}" style="--c:${T.c};--c2:${T.c2}"><b>${esc(u.name)}</b></span><span class="ttl g${T.g}" style="--c:${T.c};--c2:${T.c2}" data-o="${T.o}">${T.e} ${T.t}</span></div><span class="sp"></span>${isMod()?'<span class="chip">🛡️ مساعد</span>':''}<span class="chip">المستوى ${lv}</span><span class="chip"><b class="cnt" data-k="pts" data-n="${p}">${p}</b> نقطة</span>`)+
   `<div class="tip" id="tip">${esc(tipFor())}</div>${isAdm()?bcCard()+shCard():''}
-  <div class="card"><div class="row"><span class="mute">التقدم للمستوى ${lv+1}${N.i!==T.i?' — لقب «'+N.t+'» بيستناك':''}</span><div class="sp"></div><span class="mute">${inLv}/${XP_LEVEL}</span></div><div class="bar"><b style="width:${inLv/XP_LEVEL*100}%"></b></div></div>${dailyCard()}
+  <div class="card"><div class="row"><span class="mute">التقدم للمستوى ${lv+1}${N.i!==T.i?' — لقب «'+N.t+'» بيستناك':''}</span><div class="sp"></div><span class="mute">${inLv}/${XP_LEVEL}</span><button class="ghost sm" onclick="donOpen()">🎁 تبرع بنقط</button><button class="ghost sm" onclick="donTop()">🏆 أكتر المتبرعين</button>${isAdm()?'<button class="ghost sm" onclick="bulkOpen()">⚡ نقط للكل</button>':''}</div><div class="bar"><b style="width:${inLv/XP_LEVEL*100}%"></b></div></div>${dailyCard()}
   ${tabsHtml(tabs)}`+
   ({quiz:quizView,lab:labView,snip:snipView,pg:pgView,xres:exResView,'m-q':mQ,'a-s':aS,'a-c':tA,'a-q':aQ,'a-k':aK,'a-x':aX,'a-p':aP,'a-r':tV,board:boardView,rep:repView}[S.tab])();
 }
@@ -782,8 +947,8 @@ function todayStat(u){const k=dayKey(Date.now()),a=ansArr(u).filter(x=>x.t&&dayK
 function classToday(){const k=dayKey(Date.now());let n=0;Object.values(D.users).forEach(u=>{if(!u.teacher&&!GH(u))for(const a of Object.values(u.answers||{}))if(a.t&&dayKey(a.t)===k)n++});return n}
 const dIdx=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 function bestStreak(u){const ks=[...new Set(ansArr(u).filter(a=>a.t).map(a=>dIdx(a.t)))].sort((a,b)=>a-b);let b=0,c=0;ks.forEach((k,i)=>{c=i&&k===ks[i-1]+1?c+1:1;if(c>b)b=c});return b}
-function badges(u){const a=ansArr(u),n=a.length,ok=a.filter(x=>x.ok).length,bs=bestStreak(u),cd=D.challenges.filter(c=>(u.done||{})[c.id]).length;
-  return[['🎯','أول إجابة صح',ok>=1],['💯','10 إجابات صح',ok>=10],['🧠','50 إجابة صح',ok>=50],['🔥','3 أيام ورا بعض',bs>=3],['⚡','أسبوع ورا بعض',bs>=7],['💻','أول تمرين كود مقبول',cd>=1],['🎓','دقة 80% بعد 20 سؤال',n>=20&&ok/n>=.8],['🏅','وصلت المستوى 5',level(pts(u))>=5]]}
+function badges(u){const a=ansArr(u),n=a.length,ok=a.filter(x=>x.ok).length,bs=bestStreak(u),cd=D.challenges.filter(c=>(u.done||{})[c.id]).length;let bo=0,c0=0;a.forEach(x=>{c0=x.ok?c0+1:0;if(c0>bo)bo=c0});const lv=level(pts(u));
+  return[['🎯','أول إجابة صح',ok>=1],['💯','10 إجابات صح',ok>=10],['🧠','50 إجابة صح',ok>=50],['🔥','3 أيام ورا بعض',bs>=3],['⚡','أسبوع ورا بعض',bs>=7],['💻','أول تمرين كود مقبول',cd>=1],['🎓','دقة 80% بعد 20 سؤال',n>=20&&ok/n>=.8],['🏅','وصلت المستوى 5',level(pts(u))>=5],['💪','100 إجابة صح',ok>=100],['🏆','250 إجابة صح',ok>=250],['🔥','10 صح ورا بعض',bo>=10],['🌋','20 صح ورا بعض',bo>=20],['📅','أسبوعين ورا بعض',bs>=14],['🗓️','شهر ورا بعض',bs>=30],['⌨️','5 تمارين كود مقبولة',cd>=5],['🧑‍💻','15 تمرين كود مقبول',cd>=15],['🎖️','دقة 90% بعد 50 سؤال',n>=50&&ok/n>=.9],['🚀','وصلت المستوى 10',lv>=10],['🌟','وصلت المستوى 20',lv>=20],['👑','وصلت المستوى 30',lv>=30],['🪐','وصلت المستوى 50',lv>=50]]}
 function bdgCard(u){const b=badges(u),g=b.filter(x=>x[2]).length;return `<div class="card"><div class="row"><h2 style="margin:0">🏅 إنجازاتك</h2><div class="sp"></div><span class="chip">${g}/${b.length}</span></div><div class="bdg" style="margin-top:12px">${b.map(x=>`<div class="bd ${x[2]?'':'off'}"><i>${x[2]?x[0]:'🔒'}</i><b>${x[1]}</b></div>`).join('')}</div></div>`}
 function checkBadges(){const u=me(),k='bd_'+S.user;let seen=null;try{seen=JSON.parse(localStorage.getItem(k))}catch(e){}
   const now=badges(u).filter(x=>x[2]).map(x=>x[1]);
@@ -818,12 +983,27 @@ function labView(){
       :pend?'<div class="why">⏳ اتبعت للمدرس. اشرب مايه لحد ما يراجعه 😄.</div>'
       :s&&s.st==='bad'?`<div class="why bad">✘ المدرس رفض الحل المرة دي ومفيش نقاط، بس ولا يهمك.<br>السبب: ${ltr(s.note||'-')}<br>عدّل الكود وابعته تاني.</div>`:'';
       return foldCard('c:'+c.id,ltr(c.title),c.task,(done?'<span class="tag" style="color:var(--ok)">تم +'+((me().cp||{})[c.id]??POINTS_C)+'</span>':pend?'<span class="tag">⏳ مستني المراجعة</span>':s&&s.st==='bad'?'<span class="tag" style="color:var(--bad)">✘ مرفوض</span>':''),'',`<p>${ltr(c.task)}</p>${st}
-      ${c.cls?`<div class="mute" dir="ltr" style="text-align:left;margin-top:8px">📄 ${esc(c.cn||'Student')}.java</div><textarea class="code" id="ed-${c.id}-k" spellcheck="false" data-ed data-pair="${c.id}" ${lock?'data-ro="1"':''}>${esc(DRAFT[k+'-k']??(s&&s.k)??c.cls)}</textarea><div class="mute" dir="ltr" style="text-align:left;margin-top:8px">📄 Main.java</div>`:''}${c.ac&&!c.cls?'<div class="mute" dir="ltr" style="text-align:left;margin-top:8px">📄 Main.java</div>':''}<textarea class="code" id="ed-${c.id}" spellcheck="false" data-ed ${c.cls||c.ac?`data-pair="${c.id}"`:''} ${lock?'data-ro="1"':''}>${esc(DRAFT[k]||(s&&(s.m!==undefined?s.m:s.code))||c.starter)}</textarea>${xcBlock(c,k,s,lock)}
+      ${c.cls?`<div class="mute" dir="ltr" style="text-align:left;margin-top:8px">📄 ${esc(c.cn||'Student')}.java</div><textarea class="code" id="ed-${c.id}-k" spellcheck="false" data-ed data-pair="${c.id}" ${lock?'data-ro="1"':''}>${esc(DRAFT[k+'-k']??(s&&s.k)??c.cls)}</textarea><div class="mute" dir="ltr" style="text-align:left;margin-top:8px">📄 Main.java</div>`:''}${!c.cls?'<div class="mute" dir="ltr" style="text-align:left;margin-top:8px">📄 Main.java</div>':''}<textarea class="code" id="ed-${c.id}" spellcheck="false" data-ed data-pair="${c.id}" ${lock?'data-ro="1"':''}>${esc(DRAFT[k]||(s&&(s.m!==undefined?s.m:s.code))||c.starter)}</textarea>${xcBlock(c,k,s,lock)}
     <div class="row"><button class="ghost" onclick="runIt('${c.id}')">تشغيل وتجربة</button><button class="ghost" onclick="dbgLab('${c.id}')">🐞 Debug</button>${lock?'':`<button onclick="sendC('${c.id}')">إرسال للمدرس</button>`}${pend?`<button class="ghost" onclick="unsend('${c.id}')">سحب الإرسال عشان أعدّل</button>`:''}</div>
     <p class="mute">التشغيل للتجربة بس ومش بيتحسب. لما تتأكد من حلك ابعته للمدرس.</p><div id="out-${c.id}" data-ok="${k}">${OUT[k]||''}</div>`)}).join('')}
 const KW=['public','private','static','void','class','if','else','for','while','do','return','break','continue','new','true','false','null','final','int','double','long','float','boolean','char','String','Scanner','ArrayList','List','Random','JOptionPane','import','switch','case','default','try','catch','finally','throw','System','Math','Integer','Double','Character','args'];
 const MEM={System:['out','in','err','exit'],JOptionPane:['showInputDialog','showMessageDialog','showConfirmDialog','INFORMATION_MESSAGE','ERROR_MESSAGE','WARNING_MESSAGE','QUESTION_MESSAGE','PLAIN_MESSAGE','YES_NO_OPTION','YES_NO_CANCEL_OPTION','OK_CANCEL_OPTION','YES_OPTION','NO_OPTION','CANCEL_OPTION'],'System.out':['println','print','printf'],Math:['abs','max','min','pow','sqrt','floor','ceil','round','random','PI'],Integer:['parseInt','valueOf','MAX_VALUE','MIN_VALUE'],Double:['parseDouble'],String:['valueOf','format'],Character:['isDigit','isLetter','isUpperCase','isLowerCase','toUpperCase','toLowerCase']};
 const SM=['length','charAt','substring','equals','equalsIgnoreCase','toUpperCase','toLowerCase','indexOf','contains','isEmpty','trim','startsWith','endsWith','replace','compareTo','concat'],SCM=['nextInt','nextLine','next','nextDouble','nextBoolean','hasNext','hasNextInt','hasNextLine','close'],FLD=new Set(['out','in','err','PI','MAX_VALUE','MIN_VALUE','INFORMATION_MESSAGE','ERROR_MESSAGE','WARNING_MESSAGE','QUESTION_MESSAGE','PLAIN_MESSAGE','YES_NO_OPTION','YES_NO_CANCEL_OPTION','OK_CANCEL_OPTION','YES_OPTION','NO_OPTION','CANCEL_OPTION']);
+const ALM=['add','get','size','set','remove','isEmpty','contains','indexOf','clear'],SBM=['append','toString','length','reverse','isEmpty','indexOf','insert','deleteCharAt','charAt','setLength'],RNM=['nextInt','nextDouble','nextBoolean'];
+function jtypes(code,UN,ix){
+  const all=[],dc=s=>(s.match(/\[/g)||[]).length,re=new RegExp('\\b(int|long|double|float|boolean|char|short|byte|String|Scanner|Random|StringBuilder|ArrayList|List'+(UN.length?'|'+UN.join('|'):'')+')\\b(?:\\s*<[^<>;(){}=]*(?:<[^<>;(){}=]*>[^<>;(){}=]*)*>)?((?:\\s*\\[\\s*\\])*)\\s+(\\w+)((?:\\s*\\[\\s*\\])*)','g');let m;
+  while((m=re.exec(code))){
+    all.push({n:m[3],t:m[1],d:dc(m[2])+dc(m[4]),p:m.index});
+    let dp=0,q='',s=re.lastIndex,parts=[];
+    for(let i=s;i<code.length&&i<s+400;i++){const c=code[i];
+      if(q){if(c===q&&code[i-1]!=='\\')q='';continue}
+      if(c==='"'||c==="'"){q=c;continue}
+      if('([{'.includes(c))dp++;
+      else if(')]}'.includes(c)){if(dp===0){parts.push(code.slice(s,i));s=-1;break}dp--}
+      else if(dp===0&&(c===';'||c==='\n')){parts.push(code.slice(s,i));s=-1;break}
+      else if(dp===0&&c===','){parts.push(code.slice(s,i));s=i+1}}
+    parts.slice(1).forEach(p=>{const pm=/^\s*(\w+)((?:\s*\[\s*\])*)\s*(?:=|$)/.exec(p);if(pm)all.push({n:pm[1],t:m[1],d:dc(m[2])+dc(pm[2]),p:m.index})})}
+  const R={};all.forEach(a=>{if(!R[a.n]||a.p<=ix)R[a.n]=a});return R}
 function jcls(code){
   const C={},re=/\b(?:class|interface|enum)\s+(\w+)(?:\s+extends\s+(\w+))?(?:\s+implements\s+[\w\s,]+?)?\s*\{/g;let m;
   while((m=re.exec(code))){
@@ -846,15 +1026,23 @@ function jhint(cm){const cur=cm.getCursor(),line=cm.getLine(cur.line).slice(0,cu
     const list=(IT[path]||[]).filter(x=>x.toLowerCase().startsWith(pre.toLowerCase())&&x!==pre).map(x=>{const pk=/^[a-z]/.test(x);return{text:pk?x+'.':x+';',displayText:x,from,to:cur,hint:(cm,d,c)=>{cm.replaceRange(c.text,c.from,c.to);if(pk)setTimeout(()=>cm.showHint({hint:jhint,completeSingle:false}),0)}}});
     return list.length?{list,from,to:cur}:null}
     const JA=jall(cm),UC=jcls(JA.c),UN=Object.keys(UC),UF=new Set();
-  code.replace(new RegExp('\\b(int|long|double|float|boolean|char|String|Scanner|short|byte'+(UN.length?'|'+UN.join('|'):'')+')((?:\\s*\\[\\s*\\])*)\\s+(\\w+)','g'),(_,t,a,n)=>{vars[n]=a.trim()?'arr':t});
-  const m=/([\w.]*?)\.(\w*)$/.exec(line);let items,pre,mem=false;
-  if(m){mem=true;const b=m[1];pre=m[2];items=MEM[b]||(b===''||vars[b]==='String'?SM:vars[b]==='arr'?['length']:vars[b]==='Scanner'?SCM:jmem(UC,b==='this'?jenc(UC,cm.indexFromPos(cur)+JA.o):UC[b]&&!vars[b]?b:vars[b],UF,!!UC[b]&&!vars[b]&&b!=='this'))}
+    const TY=jtypes(code,UN,cm.indexFromPos(cur));for(const k in TY)vars[k]=TY[k].d?'arr':TY[k].t;
+    const m=/([\w.]*?)((?:\s*\[[^\[\]]*\])*)\.(\w*)$/.exec(line);let items,pre,mem=false;
+  if(m){mem=true;const b=m[1],ix=(m[2].match(/\[/g)||[]).length,ti=TY[b.replace(/^this\./,'')];pre=m[3];
+    if(MEM[b]&&!ix)items=MEM[b];
+    else if(ti){const dm=ti.d-ix,ty=ti.t;
+      if(dm>0){items=['length'];UF.add('length')}
+      else if(dm<0)items=[];
+      else items=ty==='String'?SM:ty==='Scanner'?SCM:/^(ArrayList|List)$/.test(ty)?ALM:ty==='StringBuilder'?SBM:ty==='Random'?RNM:UC[ty]?jmem(UC,ty,UF,false):[]}
+    else items=b===''?SM:b==='this'?jmem(UC,jenc(UC,cm.indexFromPos(cur)+JA.o),UF,false):UC[b]?jmem(UC,b,UF,true):[]}
   else{pre=/(\w*)$/.exec(line)[1];if(!pre)return null;
     const meths=[];code.replace(/\b(?:int|double|long|String|boolean|char|void)\s+(\w+)\s*\([^)]*\)\s*\{/g,(_,n)=>{if(n!=='main')meths.push(n+'()')});
-    items=/\bnew\s+\w*$/.test(line)?[...UN,'Scanner','Random']:[...new Set([...KW,...Object.keys(vars),...jenm(UC,cm.indexFromPos(cur)+JA.o,UF),...UN,...meths])]}
+    items=/\bnew\s+\w*$/.test(line)?[...UN,'Scanner','Random','ArrayList','StringBuilder']:[...new Set([...KW,'StringBuilder',...Object.keys(vars),...jenm(UC,cm.indexFromPos(cur)+JA.o,UF),...UN,...meths])]}
   const from=CodeMirror.Pos(cur.line,cur.ch-pre.length);
-  let list=items.filter(x=>x.toLowerCase().startsWith(pre.toLowerCase())&&x!==pre).slice(0,12).map(x=>(mem&&!FLD.has(x)&&!UF.has(x)&&!x.endsWith(')'))||(!mem&&/\bnew\s+\w*$/.test(line))?{text:x+'()',displayText:x+'()',from,to:cur,back:1}:{text:x,displayText:x,from,to:cur});
+  const pl=pre.toLowerCase(),rk=x=>{const l=x.toLowerCase();return l.startsWith(pl)?0:mem&&pl.length>1&&l.includes(pl)?1:9};
+  let list=[...new Set(items)].filter(x=>x!==pre&&rk(x)<9).sort((a,b)=>rk(a)-rk(b)).slice(0,mem?30:12).map(x=>{const par=(mem&&!FLD.has(x)&&!UF.has(x)&&!x.endsWith(')'))||(!mem&&/\bnew\s+\w*$/.test(line)),t=par?x+(!mem&&x==='ArrayList'?'<>':'')+'()':x;return par?{text:t,displayText:x+'()',from,to:cur,back:1}:{text:x,displayText:x,from,to:cur}});
   if(!mem&&'sout'.startsWith(pre.toLowerCase())&&pre.length>1)list.unshift({text:'System.out.println();',displayText:'sout  →  System.out.println()',from,to:cur,back:2});
+  if(!mem&&pre.length>1){const ind=line.match(/^\s*/)[0],lo=pre.toLowerCase(),SN=[['fori','for (int i = 0; i < ; i++) {\n'+ind+'    \n'+ind+'}','fori  →  for loop',('; i++) {\n'+ind+'    \n'+ind+'}').length]];if(!/\bvoid\s+main\b/.test(code))SN.push(['main','public static void main(String[] args) {\n'+ind+'    \n'+ind+'}','main  →  public static void main',('\n'+ind+'}').length]);SN.forEach(s=>{if(s[0].startsWith(lo))list.push({text:s[1],displayText:s[2],from,to:cur,back:s[3]})})}
   list=list.map(c=>(c.hint=(cm,d,x)=>{cm.replaceRange(x.text,x.from,x.to);if(x.back)cm.moveH(-x.back,'char');const im=JIMP[String(x.displayText).replace(/\(\)$/,'')];if(im)jAutoImp(cm,im)},c));
   return list.length?{list,from,to:cur}:null}
 /* ===== تحسينات المحرر: حفظ الـ Undo/Redo + ديزاين أفخم ===== */
@@ -1281,11 +1469,11 @@ function runJava0(src,inp,opt){opt=opt||{};const L=!!opt.live,IMP=new Set(),PK={
 function lbuild(id){const g=x=>{const t=$(x);return t?(t.cm?t.cm.getValue():t.value):null},m=g('#ed-'+id)||'',k=g('#ed-'+id+'-k'),xs=[...document.querySelectorAll('textarea[data-xof="'+id+'"]')].map(t=>({n:t.dataset.xn,s:t.cm?t.cm.getValue():t.value}));if(k==null&&!xs.length)return{c:m,o:0,m,k:null,nl:0,x:[]};const r=lmergeN(m,(k==null?[]:[k]).concat(xs.map(q=>q.s)));let i=0;const ko=k==null?undefined:r.offs[i++];xs.forEach(q=>{q.o=r.offs[i++]});return{c:r.c,o:r.o,ko,m,k,nl:m.split('\n').length,x:xs}}
 function xcTpl(n){return 'public class '+n+' {\n    \n}'}
 function xcNames(c,k,s){return DRAFT[k+'-xl']||((s&&s.xs)||[]).map(q=>q.n)}
-function xcBlock(c,k,s,lock){if(!c.ac)return '';
+function xcBlock(c,k,s,lock){
   const ns=xcNames(c,k,s),sx=(s&&s.xs)||[];
   return ns.map(n=>`<div class="row" style="margin-top:10px"><span class="mute" dir="ltr" style="flex:1;text-align:left">📄 ${esc(n)}.java</span>${lock?'':`<button class="del sm" onclick="xcDel('${c.id}','${n}')">حذف الكلاس</button>`}</div><textarea class="code" id="ed-${c.id}-x-${n}" spellcheck="false" data-ed data-pair="${c.id}" data-xof="${c.id}" data-xn="${n}" ${lock?'data-ro="1"':''}>${esc(DRAFT[k+'-x-'+n]??(sx.find(q=>q.n===n)||{}).s??xcTpl(n))}</textarea>`).join('')
   +(lock?'':`<div class="row" style="margin-top:12px"><input id="xn-${c.id}" dir="ltr" maxlength="30" placeholder="اسم الكلاس (مثال: Student)" style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter')xcAdd('${c.id}')"><button class="ghost" onclick="xcAdd('${c.id}')">➕ إضافة كلاس</button></div>`)}
-function xcAdd(id){const c=D.challenges.find(x=>x.id===id),inp=$('#xn-'+id);if(!c||!c.ac||!inp)return;
+function xcAdd(id){const c=D.challenges.find(x=>x.id===id),inp=$('#xn-'+id);if(!c||!inp)return;
   const n=inp.value.trim(),k=S.user+'|'+id,s=(me().sub||{})[id];
   if(!/^[A-Z][A-Za-z0-9_]*$/.test(n))return toast('اسم الكلاس لازم يبدأ بحرف إنجليزي كبير وبدون مسافات (مثال: Student)');
   const ns=xcNames(c,k,s).slice(),bad=KW.concat(['Main','Object','Boolean','Long','Float','Byte','Short','Exception','Arrays','Collections','Map','HashMap','Set','HashSet','StringBuilder'],c.cls?[c.cn||'Student']:[],ns);
@@ -1435,7 +1623,7 @@ function aiCopyCode(n){navigator.clipboard.writeText(AI.codes[n]||'').then(()=>t
   new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();
 function teacherView(){
   const tabs=[['t-q','أسئلة'],['t-c','تمارين كود'],['t-v','مراجعة'+(pc()?' ('+pc()+')':'')],['t-s','كودات'],['t-pg','🧪 المحرر'],['t-r','النتائج'],['t-a','📂 حلول الطلاب'],['t-x','📝 الامتحانات'],['t-ai','🤖 مساعد الشرح'],['t-an','📊 تحليل الفصل']];
-  return hdr(`<span class="chip">لوحة المدرس</span><span class="chip" id="bcCnt">${bcCountText()}</span>`)+bcCard()+shCard()+`<div class="card"><h3>الشرح الحالي</h3><div class="row"><select style="flex:1;min-width:200px" onchange="S.tsid=this.value;render()">${D.sessions.map(s=>`<option value="${s.id}" ${s.id===S.tsid?'selected':''}>${esc(s.section)} - ${esc(s.title)}</option>`).join('')}</select><button class="ghost" onclick="$('#ns').style.display='block'">+ شرح جديد</button><button class="del" onclick="delSess()">حذف الشرح</button></div>
+  return hdr(`<span class="chip">لوحة المدرس</span><button class="ghost sm" onclick="bulkOpen()">⚡ نقط للكل</button><span class="chip" id="bcCnt">${bcCountText()}</span>`)+bcCard()+shCard()+`<div class="card"><h3>الشرح الحالي</h3><div class="row"><select style="flex:1;min-width:200px" onchange="S.tsid=this.value;render()">${D.sessions.map(s=>`<option value="${s.id}" ${s.id===S.tsid?'selected':''}>${esc(s.section)} - ${esc(s.title)}</option>`).join('')}</select><button class="ghost" onclick="$('#ns').style.display='block'">+ شرح جديد</button><button class="del" onclick="delSess()">حذف الشرح</button></div>
   <div id="ns" style="display:none;margin-top:10px" class="grid2"><div><label>اسم القسم</label><input id="nsec" list="secs" placeholder="مثال: أساسيات Java"><datalist id="secs">${sections().map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div><div><label>عنوان الشرح</label><input id="nti" placeholder="مثال: الحلقات التكرارية"></div><button onclick="addSess()">حفظ الشرح</button></div></div>
     ${tabsHtml(tabs)}`+
   ({'t-q':tQ,'t-c':tC,'t-v':tV,'t-s':tS,'t-pg':pgView,'t-r':tR,'t-a':tA,'t-x':tX,'t-ai':aiView,'t-an':tAn}[S.tab])();
@@ -1493,7 +1681,6 @@ function tC(){if(!S.tsid)return emptyCard('➕','ابدأ بإضافة شرح ج
   const cs=D.challenges.filter(c=>c.sid===S.tsid);
   return `<div class="card"><h3>تمرين كود جديد</h3><label>العنوان</label><input id="ct"><label>المطلوب من الطالب</label><textarea id="ck" rows="3"></textarea>
   <label>كود البداية اللي هيظهر للطالب</label><textarea id="cs" class="code" spellcheck="false" data-ed>public class Main {\n    public static void main(String[] args) {\n        \n    }\n}</textarea>
-  <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input type="checkbox" id="cac" style="width:auto;margin:0"> ➕ إضافة كلاس: الطالب يقدر يضيف كلاسات بنفسه (بلا حد)</label>
   <details ontoggle="if(this.open)this.querySelectorAll('.CodeMirror').forEach(c=>c.CodeMirror.refresh())"><summary class="mute" style="cursor:pointer">كلاس جاهز من عندي (اختياري - الطريقة القديمة)</summary><label>اسم الكلاس</label><input id="cn" dir="ltr" placeholder="اسم الكلاس مثال: Student"><textarea id="cs2" class="code" spellcheck="false" data-ed></textarea></details>
   <p class="mute">الطالب هيكتب حله ويجرّب ويشغّله، وبعدين يبعتهولك. إنت اللي بتقبل أو ترفض من تاب "مراجعة".</p>
   <button onclick="addC()">${S.ec?'حفظ التعديل':'إضافة التمرين'}</button>${S.ec?' <button class="ghost sm" onclick="S.ec=null;render()">إلغاء</button>':''}<span class="mute" id="cerr" style="color:var(--bad)"></span></div>
@@ -1502,11 +1689,11 @@ const gv=q=>{const e=$(q);return e.cm?e.cm.getValue():e.value};
 function addC(){const t=$('#ct').value.trim(),k=$('#ck').value.trim(),st=gv('#cs'),cl=gv('#cs2').trim()?gv('#cs2'):'',cn=$('#cn').value.trim()||'Student',er=m=>{$('#cerr').textContent=' '+m};
   if(!t||!k)return er('اكتب العنوان والمطلوب.');
   const ex=S.ec&&D.challenges.find(c=>c.id===S.ec);
-  if(ex){Object.assign(ex,{title:t,task:k,starter:st,cls:cl,cn,ac:$('#cac').checked?1:0});S.ec=null}
-  else D.challenges.push({id:uid('c'),sid:S.tsid,title:t,task:k,starter:st,cls:cl,cn,ac:$('#cac').checked?1:0});
+  if(ex){Object.assign(ex,{title:t,task:k,starter:st,cls:cl,cn});S.ec=null}
+  else D.challenges.push({id:uid('c'),sid:S.tsid,title:t,task:k,starter:st,cls:cl,cn});
   DB.save();render()}
 function editC(id){const c=D.challenges.find(x=>x.id===id);if(!c)return;S.ec=id;render();
-  setTimeout(()=>{$('#ct').value=c.title;$('#ck').value=c.task;const e=$('#cs');if(e.cm)e.cm.setValue(c.starter||'');else e.value=c.starter||'';$('#cac').checked=!!c.ac;if(c.cls){const d=$('#cn').closest('details');if(d)d.open=true}$('#cn').value=c.cn||'';const e2=$('#cs2');if(e2.cm)e2.cm.setValue(c.cls||'');else e2.value=c.cls||'';window.scrollTo(0,0)},50)}
+  setTimeout(()=>{$('#ct').value=c.title;$('#ck').value=c.task;const e=$('#cs');if(e.cm)e.cm.setValue(c.starter||'');else e.value=c.starter||'';if(c.cls){const d=$('#cn').closest('details');if(d)d.open=true}$('#cn').value=c.cn||'';const e2=$('#cs2');if(e2.cm)e2.cm.setValue(c.cls||'');else e2.value=c.cls||'';window.scrollTo(0,0)},50)}
   async function delC(id){const c=D.challenges.find(x=>x.id===id);
     if(!await ask('متأكد إنك عايز تحذف تمرين "'+(c?c.title:'')+'"؟ حلول الطلاب عليه مش هتظهر في المراجعة.'))return;
   if(S.ec===id)S.ec=null;D.challenges=D.challenges.filter(c=>c.id!==id);DB.save();render()}
@@ -1551,18 +1738,17 @@ const xMine=c=>isSup()||c.by===S.user;
 function aX(){if(!D.sessions.length)return sessPicker();const cs=D.challenges.filter(c=>c.sid===S.sid&&xMine(c));
   return sessPicker()+`<div class="card"><h3>${S.ex?'تعديل تمرين كود':'تمرين كود جديد'}</h3><label>العنوان</label><input id="xt"><label>المطلوب من الطالب</label><textarea id="xk" rows="3"></textarea>
   <label>كود البداية (Main)</label><textarea id="xs" class="code" spellcheck="false" data-ed>${esc(PG_START)}</textarea>
-  <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input type="checkbox" id="xac" style="width:auto;margin:0"> ➕ إضافة كلاس: الطالب يقدر يضيف كلاسات بنفسه (بلا حد)</label>
   <details ontoggle="if(this.open)this.querySelectorAll('.CodeMirror').forEach(c=>c.CodeMirror.refresh())"><summary class="mute" style="cursor:pointer">كلاس جاهز من عندي (اختياري - الطريقة القديمة)</summary><label>اسم الكلاس</label><input id="xn" dir="ltr" placeholder="اسم الكلاس مثال: Student"><textarea id="xs2" class="code" spellcheck="false" data-ed></textarea></details>
   <button onclick="aAddX()">${S.ex?'حفظ التعديل':'إضافة التمرين'}</button>${S.ex?' <button class="ghost sm" onclick="S.ex=null;render()">إلغاء</button>':''}<span class="mute" id="xerr" style="color:var(--bad)"></span></div>
   <div class="card"><h3>التمارين (${cs.length})</h3>${cs.map(c=>`<div class="check row"><b style="flex:1">${esc(c.title)}${c.by&&c.by!==S.user?' <span class="mute">('+esc(c.by)+')</span>':''}</b><button class="ghost sm" onclick="aEditX('${c.id}')">✏️ تعديل</button> <button class="del sm" onclick="aDelX('${c.id}')">حذف</button></div>`).join('')||'<span class="mute">لسه مفيش تمارين.</span>'}</div>`}
 function aAddX(){if(!hasP('c')||!S.sid)return;const t=$('#xt').value.trim(),k=$('#xk').value.trim(),st=gv('#xs'),cl=gv('#xs2').trim()?gv('#xs2'):'',cn=$('#xn').value.trim()||'Student',er=m=>{$('#xerr').textContent=' '+m};
   if(!t||!k)return er('اكتب العنوان والمطلوب.');
   const ex=S.ex&&D.challenges.find(c=>c.id===S.ex&&xMine(c));
-  if(ex){const id=ex.id;cWrite(l=>l.map(c=>c.id===id?Object.assign({},c,{title:t,task:k,starter:st,cls:cl,cn,ac:$('#xac').checked?1:0}):c))}
-  else{const nc={id:uid('c'),sid:S.sid,title:t,task:k,starter:st,cls:cl,cn,ac:$('#xac').checked?1:0,by:S.user};cWrite(l=>l.concat([nc]))}
+  if(ex){const id=ex.id;cWrite(l=>l.map(c=>c.id===id?Object.assign({},c,{title:t,task:k,starter:st,cls:cl,cn}):c))}
+  else{const nc={id:uid('c'),sid:S.sid,title:t,task:k,starter:st,cls:cl,cn,by:S.user};cWrite(l=>l.concat([nc]))}
   S.ex=null;render()}
 function aEditX(id){const c=D.challenges.find(x=>x.id===id);if(!c||!xMine(c))return;S.ex=id;render();
-  setTimeout(()=>{const sv=(q,v)=>{const e=$(q);if(e.cm)e.cm.setValue(v||'');else e.value=v||''};sv('#xt',c.title);sv('#xk',c.task);sv('#xs',c.starter);$('#xac').checked=!!c.ac;if(c.cls){const d=$('#xn').closest('details');if(d)d.open=true}sv('#xn',c.cn);sv('#xs2',c.cls);window.scrollTo(0,0)},50)}
+  setTimeout(()=>{const sv=(q,v)=>{const e=$(q);if(e.cm)e.cm.setValue(v||'');else e.value=v||''};sv('#xt',c.title);sv('#xk',c.task);sv('#xs',c.starter);if(c.cls){const d=$('#xn').closest('details');if(d)d.open=true}sv('#xn',c.cn);sv('#xs2',c.cls);window.scrollTo(0,0)},50)}
 async function aDelX(id){const c=D.challenges.find(x=>x.id===id);if(!c||!hasP('c')||!xMine(c))return;
   if(!await ask('تحذف تمرين "'+c.title+'"؟ حلول الطلاب عليه مش هتظهر في المراجعة.'))return;
   if(S.ex===id)S.ex=null;cWrite(l=>l.filter(x=>x.id!==id));render()}
@@ -1919,7 +2105,29 @@ if(!auto&&!sure){exAsk(id);return}
   const m={},b='exsub/'+id+'/'+S.user+'/';for(const i in XA[id]||{})m[b+'a/'+i]=XA[id][i];m[b+'done']=true;m[b+'at']=exNow();
   firebase.database().ref().update(m).then(()=>toast(auto?'⏰ اتسلّم امتحانك تلقائيًا':'✅ اتسلّم امتحانك')).catch(()=>toast('⚠️ فشل التسليم، اتأكد من النت'))}
   function exAsk(id){if($('#xask'))return;const o=document.createElement('div');o.id='xask';o.style.cssText='position:fixed;inset:0;z-index:10040;background:rgba(10,18,30,.75);display:flex;align-items:center;justify-content:center;padding:20px';o.innerHTML='<div class="card" style="max-width:360px;width:100%;margin:0"><h3>تسلّم الامتحان؟</h3><p>'+(exLeft(id)?'⚠️ لسه فاضل <b>'+exLeft(id)+'</b> سؤال من غير إجابة. ':'')+'مش هتقدر ترجع تعدّل بعد التسليم.</p><div class="row"><button id="xyes">أيوه، سلّم</button><button id="xno" class="ghost">رجوع</button></div></div>';document.body.appendChild(o);$('#xno').onclick=()=>o.remove();$('#xyes').onclick=()=>{o.remove();exSubmit(id,false,true)}}
-  function exWire(id){if(!XG[id])return;wireLab();document.querySelectorAll('textarea[id^="ed-x"]').forEach(t=>{const qi=+t.id.slice(4);if(t.cm)t.cm.on('change',()=>exTxt(id,qi,t.cm.getValue()))})}
+  function exWire(id){if(!XG[id])return;wireLab();document.querySelectorAll('textarea[id^="ed-x"]').forEach(t=>{const qi=t.dataset.xof?+t.dataset.xof.slice(1):+t.id.slice(4);if(t.cm)t.cm.on('change',()=>exCode(id,qi))})}
+/* ===== كلاسات في تمارين الكود بالامتحان ===== */
+function exSplit(v){const p=String(v==null?'':v).split(/\n\/\/@@class ([A-Za-z_]\w*)\n/),xs=[];for(let i=1;i<p.length;i+=2)xs.push({n:p[i],s:p[i+1]||''});return{m:p[0],xs}}
+function exJoin(m,xs){let imp='';const b=xs.map(q=>({n:q.n,s:String(q.s).replace(/^[ \t]*import\s+[^;\n]+;[ \t]*/gm,x=>{imp+=x.trim();return ''})}));return (imp?imp+'\n':'')+m+b.map(q=>'\n//@@class '+q.n+'\n'+q.s).join('')}
+function exCode(id,qi){const B=lbuild('x'+qi);exTxt(id,qi,exJoin(B.m,B.x))}
+function exCodeQ(id,qi,A){
+  const sp=exSplit(A[qi]||PG_START),x='x'+qi;
+  return '<div class="mute" dir="ltr" style="text-align:left;margin-bottom:4px">📄 Main.java</div><textarea class="code" dir="ltr" spellcheck="false" data-ed="1" data-pair="'+x+'" id="ed-'+x+'">'+esc(sp.m)+'</textarea>'
+  +sp.xs.map(q=>'<div class="row" style="margin-top:10px"><span class="mute" dir="ltr" style="flex:1;text-align:left">📄 '+esc(q.n)+'.java</span><button class="del sm" onclick="exDelCls(\''+id+'\','+qi+',\''+q.n+'\')">حذف الكلاس</button></div><textarea class="code" dir="ltr" spellcheck="false" data-ed="1" data-pair="'+x+'" data-xof="'+x+'" data-xn="'+q.n+'" id="ed-'+x+'-x-'+q.n+'">'+esc(q.s)+'</textarea>').join('')
+  +'<div class="row" style="margin-top:12px"><input id="xn-'+x+'" dir="ltr" maxlength="30" placeholder="اسم الكلاس (مثال: Student)" style="flex:1;min-width:160px" onkeydown="if(event.key===\'Enter\')exAddCls(\''+id+'\','+qi+')"><button class="ghost" onclick="exAddCls(\''+id+'\','+qi+')">➕ إضافة كلاس</button></div>'
+  +'<div class="row" style="margin-top:8px"><button class="ghost" onclick="runIt(\''+x+'\')">▶ تشغيل</button><button class="ghost" onclick="dbgLab(\''+x+'\')">🐞 Debug</button><span class="mute">التشغيل للتجربة بس، والمدرس هو اللي بيصحح.</span></div><div id="out-'+x+'" data-ok="'+S.user+'|'+x+'">'+(OUT[S.user+'|'+x]||'')+'</div>'}
+function exRerender(qi,n){const r=document.getElementById('xroot'),st=r?r.scrollTop:0;render();const r2=document.getElementById('xroot');if(r2)r2.scrollTop=st;if(n)setTimeout(()=>{const t=document.getElementById('ed-x'+qi+'-x-'+n);if(t)(t.cm?t.cm.getWrapperElement():t).scrollIntoView({behavior:'smooth',block:'center'})},80)}
+function exAddCls(id,qi){
+  if(XDN[id])return;const inp=document.getElementById('xn-x'+qi);if(!inp)return;
+  const n=inp.value.trim();
+  if(!/^[A-Z][A-Za-z0-9_]*$/.test(n))return toast('اسم الكلاس لازم يبدأ بحرف إنجليزي كبير وبدون مسافات (مثال: Student)');
+  const B=lbuild('x'+qi),bad=KW.concat(['Main','Object','Boolean','Long','Float','Byte','Short','Exception','Arrays','Collections','Map','HashMap','Set','HashSet','StringBuilder'],B.x.map(q=>q.n));
+  if(bad.some(z=>z.toLowerCase()===n.toLowerCase()))return toast('الاسم ده مستخدم أو محجوز، اختار اسم تاني');
+  const xs=B.x.map(q=>({n:q.n,s:q.s}));xs.push({n,s:xcTpl(n)});
+  exTxt(id,qi,exJoin(B.m,xs));exRerender(qi,n)}
+async function exDelCls(id,qi,n){
+  if(XDN[id])return;if(!await ask('تحذف كلاس '+n+'؟ الكود اللي فيه هيتمسح.',{title:'حذف كلاس',btn:'احذف'}))return;
+  const B=lbuild('x'+qi);exTxt(id,qi,exJoin(B.m,B.x.filter(q=>q.n!==n).map(q=>({n:q.n,s:q.s}))));exRerender(qi)}
 function exViol(){if(!XL||!XG[XL]||XQ)return;const n0=Date.now();if(n0-XV<1500)return;XV=n0;const id=XL,e=EX[id];
   exRef('exsub/'+id+'/'+S.user+'/lv').transaction(v=>(v||0)+1).then(r=>{const n=r.snapshot.val()||0;
     if(e.maxLeave&&n>=e.maxLeave){exSubmit(id,true);return}exWarn(n,e.maxLeave)})}
@@ -2016,7 +2224,7 @@ function exStudent(id){const e=EX[id],k=id+'|'+S.user,A=XA[id]=XA[id]||Object.as
   if(!XG[id])return wrap(bar(0)+'<div class="card"><h3>تعليمات الامتحان</h3><div class="exstats"><div><b>'+e.qs.length+'</b><span>سؤال</span></div><div><b>'+e.total+'</b><span>درجة</span></div></div><ul class="exrules"><li>🔒 مش هتقدر تفتح الشرح أو الكودات لحد ما تسلّم.</li><li>⚠️ أي خروج من الصفحة بيتسجّل للمدرس'+(e.maxLeave?' وبعد '+e.maxLeave+' مرات ورقتك بتتوقف لحد ما المدرس يرجّعك':'')+'.</li><li>🔀 ترتيب أسئلتك واختياراتك مختلف عن زمايلك، والنسخ واللصق ممنوع إلا جوه محرر الكود.</li></ul><button style="width:100%;margin-top:14px;padding:12px" onclick="exEnter(\''+id+'\')">ابدأ الامتحان (ملء الشاشة)</button></div>');
   const qh=exPerm(e.qs.length,S.user+id).map((qi,n)=>{const q=e.qs[qi];let b;
     if(q.t==='mcq')b=exPerm(q.o.length,S.user+id+qi).map(oi=>'<button class="exopt '+(A[qi]!==undefined&&+A[qi]===oi?'xsel':'')+'" data-q="'+qi+'" data-o="'+oi+'" onclick="exPick(\''+id+'\','+qi+','+oi+')">'+fmt(q.o[oi])+'</button>').join('');
-    else if(q.t==='code')b='<textarea class="code" dir="ltr" spellcheck="false" data-ed="1" id="ed-x'+qi+'">'+esc(A[qi]||PG_START)+'</textarea><div class="row" style="margin-top:8px"><button class="ghost" onclick="runIt(\'x'+qi+'\')">▶ تشغيل</button><button class="ghost" onclick="dbgLab(\'x'+qi+'\')">🐞 Debug</button><span class="mute">التشغيل للتجربة بس، والمدرس هو اللي بيصحح.</span></div><div id="out-x'+qi+'" data-ok="'+S.user+'|x'+qi+'">'+(OUT[S.user+'|x'+qi]||'')+'</div>';
+    else if(q.t==='code')b=exCodeQ(id,qi,A);
     else b='<textarea rows="6" oninput="exTxt(\''+id+'\','+qi+',this.value)">'+esc(A[qi]||'')+'</textarea>';
     return '<div class="exq" id="xq'+qi+'"><div class="exq-h"><span class="exnum">'+(n+1)+'</span><span class="tag">'+(q.t==='code'?'💻 عملي':q.t==='text'?'✍️ نظري':'اختيار من متعدد')+'</span><span class="sp"></span><span class="chip">'+q.m+' درجة</span></div><div style="line-height:1.9;margin-bottom:10px">'+fmt(q.x)+'</div>'+b+'</div>'}).join('');
   return wrap(bar(1)+qh+'<button style="width:100%;padding:13px;margin:6px 0 30px" onclick="exSubmit(\''+id+'\')">تسليم الامتحان</button>')}
@@ -2128,8 +2336,8 @@ function podium(a){const t=a.slice(0,3).filter(r=>r.p>0);if(!t.length)return '';
   /* ================= مزايا الطلاب: تخصيص + صندوق + منافس + أصوات + جولة ================= */
   const PF=u=>{const f=(u&&u.pf)||{};if(!u||!u.answers||!u.done)return f;const lv=level(pts(u)),un=new Set(String(f.un||'').split(',').filter(Boolean)),g=Object.assign({},f);if(AVS[g.av]&&lv<AVS[g.av][1]&&!un.has('a'+g.av))g.av=-1;if(+g.fr&&FRS[+g.fr]&&lv<FRS[+g.fr][1]&&!un.has('f'+g.fr))g.fr=0;return g};
 const UNL=u=>new Set(String(PF(u).un||'').split(',').filter(Boolean));
-const AVS=[['🐣',1],['🐱',1],['🐶',1],['🦊',1],['🐼',1],['🐸',1],['🐯',3],['🦁',3],['🐵',3],['🐰',3],['🐨',3],['🐙',3],['🦄',6],['🐲',6],['🦅',6],['🦉',6],['🐺',6],['🦖',6],['🤖',9],['👾',9],['👽',9],['🥷',9],['🧙',9],['🧑‍🚀',9],['🦸',12],['🧛',12],['🧞',12],['🐉',12],['🔮',12],['🪐',12],['👑',15],['💎',15],['⚡',15],['🌈',15],['☄️',15],['🔱',18],['🦈',21],['🐋',21],['🦚',22],['🦜',22],['🐘',23],['🦍',23],['🧚',24],['🧜',24],['🥇',25],['🏆',25],['🛸',26],['🚀',26],['🌋',27],['🌠',27],['🎭',28],['🎯',28],['🧬',29],['🔥',29],['💫',30],['🌌',30]];
-const FRS=[['بدون إطار',1],['نيون',2],['ذهبي',4],['ناري',6],['جليدي',8],['قوس قزح',10],['مجرة',13],['ألماس',16],['هولو',19],['زمرد',21],['شفق قطبي',23],['كهربا',25],['نجوم',27],['ملكي',30]];
+const AVS=[['🐣',1],['🐱',1],['🐶',1],['🦊',1],['🐼',1],['🐸',1],['🐯',3],['🦁',3],['🐵',3],['🐰',3],['🐨',3],['🐙',3],['🦄',6],['🐲',6],['🦅',6],['🦉',6],['🐺',6],['🦖',6],['🤖',9],['👾',9],['👽',9],['🥷',9],['🧙',9],['🧑‍🚀',9],['🦸',12],['🧛',12],['🧞',12],['🐉',12],['🔮',12],['🪐',12],['👑',15],['💎',15],['⚡',15],['🌈',15],['☄️',15],['🔱',18],['🦈',21],['🐋',21],['🦚',22],['🦜',22],['🐘',23],['🦍',23],['🧚',24],['🧜',24],['🥇',25],['🏆',25],['🛸',26],['🚀',26],['🌋',27],['🌠',27],['🎭',28],['🎯',28],['🧬',29],['🔥',29],['💫',30],['🌌',30],['🦋',31],['🐬',31],['🦩',32],['🦓',33],['🦔',34],['🦇',35],['🦎',36],['🦞',37],['🦑',38],['🧿',39],['🏰',40],['🗿',41],['💠',42],['🌀',43],['☀️',44],['🌙',45],['🎆',46],['🏵️',47],['🎇',48],['🧲',49],['🌟',50]];
+const FRS=[['بدون إطار',1],['نيون',2],['ذهبي',4],['ناري',6],['جليدي',8],['قوس قزح',10],['مجرة',13],['ألماس',16],['هولو',19],['زمرد',21],['شفق قطبي',23],['كهربا',25],['نجوم',27],['ملكي',30],['كريستال',33],['لافا',36],['بلازما',40],['إمبراطوري',44],['ثقب أسود',47],['أسطوري',50]];
 const CHEST_PTS=[5,5,5,5,5,5,5,10,10];
 function pfSave(o){const u=me();u.pf=u.pf||{};const p={};for(const k in o){u.pf[k]=o[k];p['pf/'+k]=o[k]}DB.save(p)}
 
@@ -2186,6 +2394,18 @@ function dchOpen(){const u=me();if(!u||u.teacher)return;if((+((u.pf||{}).dc)||0)
   const lv1=level(pts(u));if(lv1>lv0)setTimeout(()=>lvlUp(lv1),4700)}
 setInterval(()=>{try{const e=document.getElementById('dchT');if(!e||!S.user)return;const u=me();if(!u)return;const r=dchLeft(u);if(r<=0)render();else e.textContent=dchFmt(r)}catch(x){}},1000);
 (function(){const o=lvlUp;lvlUp=function(lv){o.apply(this,arguments);if(lv>=21)burst(['✨','⭐','💫','🌟'])}})();
+/* ===== دوبامين زيادة: نقط طايرة + كومبو + "قربت" + هدية كل مستوى ===== */
+function fxPop(n,s){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const e=document.createElement('div');e.className='fxp';e.innerHTML='+'+n+' ✨'+(s>=3?'<small>🔥 كومبو x'+s+'</small>':'');document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}
+(function(){const o=answer;answer=function(qid,i){const u=me(),had=!!(u&&u.answers&&u.answers[qid]),p0=u&&!u.teacher?pts(u):0;o.apply(this,arguments);
+  try{if(!u||u.teacher||had||!u.answers[qid]||!u.answers[qid].ok)return;const p1=pts(u),d=p1-p0;if(d<=0)return;fxPop(d,okStreak(u));
+    const rem=XP_LEVEL-p1%XP_LEVEL,lv=level(p1),k='testme_nd_'+S.user+'_'+lv;
+    if(rem<=POINTS_Q&&!localStorage.getItem(k)){localStorage.setItem(k,'1');setTimeout(()=>toast('⚡ قربت! باقي '+rem+' نقطة وتوصل المستوى '+(lv+1)),1400)}}catch(e){}}})();
+(function(){const o=lvlUp;lvlUp=function(lv){const had=!!$('#lvUp');o.apply(this,arguments);if(had)return;
+  try{if(lv>=31)setTimeout(()=>{burst(['👑','💎','🌟','✨','🪐']);confetti()},500);
+    const u=me();if(!u||u.teacher)return;const gk='testme_gf_'+S.user;let gl=0;try{gl=+localStorage.getItem(gk)||0}catch(e){}if(lv<=gl)return;try{localStorage.setItem(gk,lv)}catch(e){}
+    const un=UNL(u),la=AVS.map((a,i)=>i).filter(i=>lv<AVS[i][1]&&!un.has('a'+i)),lf=FRS.map((f,i)=>i).filter(i=>lv<FRS[i][1]&&!un.has('f'+i));if(!la.length&&!lf.length)return;
+    const useA=la.length&&(!lf.length||Math.random()<.6),i=pick(useA?la:lf),nu=[...un,(useA?'a':'f')+i].join(',');u.pf=u.pf||{};u.pf.un=nu;DB.save({'pf/un':nu});
+    const b=$('#lvUp .lvbox');if(b)b.insertAdjacentHTML('beforeend','<div class="mute" style="margin-top:10px">🎁 هدية المستوى: '+(useA?AVS[i][0]+' صورة رمزية جديدة':'إطار «'+FRS[i][0]+'»')+'<br><small>اتفتحت في «🎨 تخصيص»</small></div>')}catch(e){}}})();
 /* ---- تخصيص الصورة والإطار واللقب ---- */
 let PFD=null;
 function profOpen(){const u=me();if(!u||u.teacher)return;const f=PF(u);PFD={av:f.av===undefined?-1:+f.av,fr:+f.fr||0,ti:+f.ti||0};profPaint()}
